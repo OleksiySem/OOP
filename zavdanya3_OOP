@@ -1,0 +1,74 @@
+import math
+from abc import ABC, abstractmethod
+
+
+class Shape(ABC):
+    """Абстрактна фігура."""
+
+    @abstractmethod
+    def area(self) -> float:
+        pass
+
+    @staticmethod
+    def _validate(value, name):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise TypeError(f"{name} має бути числом")
+        if value <= 0:
+
+            raise ValueError(f"{name} має бути більше за 0")
+        return value
+
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    @property
+    def radius(self):
+        return self._radius
+
+    @radius.setter
+    def radius(self, value):
+        self._radius = self._validate(value, "Радіус")
+
+
+    def area(self):
+        return math.pi * self._radius ** 2
+
+    def __str__(self):
+        return f"Коло (r = {self._radius})"
+
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    @property
+    def side(self):
+        return self._side
+
+    @side.setter
+
+    def side(self, value):
+        self._side = self._validate(value, "Сторона")
+
+    def area(self):
+        return self._side ** 2
+
+    def __str__(self):
+        return f"Квадрат (a = {self._side})"
+
+
+if __name__ == "__main__":
+    shapes = [Circle(5), Square(4)]
+
+    for shape in shapes:
+        print(f"{shape}: площа = {shape.area():.2f}")
+
+
+    
+    for bad in (lambda: Circle(-3), lambda: Square(0), lambda: Circle("5")):
+        try:
+            bad()
+        except (ValueError, TypeError) as e:
+            print(f"Помилка: {e}")
